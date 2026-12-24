@@ -19,8 +19,8 @@ inputs:
       A bare branch uses `default-go-tag` input. A value starting with "="
       pins that version and skips the image probe.
       Example:
-        devel:rhel_9_golang_1.26 -- probe the image, use its version label.
-        release-4.22:1.25 -- a tag too, probed: "1.25" is the tag here.
+        devel:golang-builder-v1.26-rhel9 -- probe the image, use its version label.
+        release-4.22:golang-builder-v1.25-rhel9 -- probe the Go 1.25 builder.
         release-4.21:=1.25.3 -- pinned, no image probe at all.
         release-4.18 -- It will use default-go-tag from below.
     required: true
@@ -44,13 +44,13 @@ inputs:
       the branch's builder image tag. The version is read from the image's
       `version` label via `skopeo inspect`.
     required: false
-    default: brew.registry.redhat.io/rh-osbs/openshift-golang-builder:{tag}
+    default: registry.redhat.io/openshift/golang-builder:{tag}
   registry:
     description: >-
       Registry to log in to before probing the builder image. Login is skipped
       when `registry-username` is empty.
     required: false
-    default: brew.registry.redhat.io
+    default: registry.redhat.io
   registry-username:
     description: Registry service account username.
     required: false

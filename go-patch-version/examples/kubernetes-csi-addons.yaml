@@ -37,13 +37,13 @@ jobs:
           registry-password: ${{ secrets.REDHAT_REGISTRY_PASSWORD }}
           fork-repo: odf-bot/kubernetes-csi-addons
           branches: |
-            main:rhel_9_golang_1.26
-            release-5.0:rhel_9_golang_1.26
-            release-4.22:rhel_9_golang_1.25
-            release-4.21:rhel_9_golang_1.25
-            release-4.20:rhel_9_golang_1.25
-            release-4.19:rhel_9_golang_1.25
-            release-4.18:rhel_9_golang_1.25
+            main:golang-builder-v1.26-rhel9
+            release-5.0:golang-builder-v1.26-rhel9
+            release-4.22:golang-builder-v1.25-rhel9
+            release-4.21:golang-builder-v1.25-rhel9
+            release-4.20:golang-builder-v1.25-rhel9
+            release-4.19:golang-builder-v1.25-rhel9
+            release-4.18:golang-builder-v1.25-rhel9
           go-mod-paths: . tools
           containerfiles: |
             Dockerfile

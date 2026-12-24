@@ -39,8 +39,8 @@ jobs:
           registry-password: ${{ secrets.REDHAT_REGISTRY_PASSWORD }}
           fork-repo: odf-bot/my-repo
           branches: |
-            main:rhel_9_golang_1.26
-            release-4.22:rhel_9_golang_1.25
+            main:golang-builder-v1.26-rhel9
+            release-4.22:golang-builder-v1.25-rhel9
 ```
 
 More complete, real-world workflows live in [`examples`](./examples).
@@ -84,10 +84,11 @@ Each line of `branches` can take one of three shapes:
 
 ```yaml
 branches: |
-  devel:rhel_9_golang_1.26   # probe this image tag, use the version it reports
-  release-4.22:1.25          # also a tag — "1.25" is just the tag name here
-  release-4.21:=1.25.3       # pinned: use exactly 1.25.3, don't touch any registry
-  release-4.18               # no value, so default-go-tag must be set.
+  devel:golang-builder-v1.26-rhel9
+  release-4.22:golang-builder-v1.25-rhel9
+  release-4.21:=1.25.3
+  release-4.18
+default-go-tag: golang-builder-v1.22-rhel9
 ```
 
 The leading `=` is the thing to remember: it means "this is a version, not a
@@ -97,8 +98,8 @@ tag", and it skips the image lookup entirely.
 
 | Input                    | Default                                                          | What it does                                                      |
 | ------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `builder-image-template` | `brew.registry.redhat.io/rh-osbs/openshift-golang-builder:{tag}` | The image to inspect. `{tag}` is replaced with the branch's tag.  |
-| `registry`               | `brew.registry.redhat.io`                                        | Registry to log in to before inspecting the image.                |
+| `builder-image-template` | `registry.redhat.io/openshift/golang-builder:{tag}`              | The image to inspect. `{tag}` is replaced with the branch's tag.  |
+| `registry`               | `registry.redhat.io`                                             | Registry to log in to before inspecting the image.                |
 | `registry-username`      | _(empty)_                                                        | Service account username. Leave empty to skip the login entirely. |
 | `registry-password`      | _(empty)_                                                        | Password for that service account.                                |
 | `image-version-label`    | `version`                                                        | The image label that holds the Go version.                        |
