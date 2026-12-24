@@ -138,13 +138,10 @@ needs_bump() {
 
 # 4. Rewrite the version now, in mod, containerfiles and version files.
 apply_version_changes() {
-  local dir file
+  local file
 
-  # Process all go.mod(s).
-  while read -r dir; do
-    file="${dir}/go.mod"
-    file="${file#./}"
-    [[ "${dir}" == "." ]] && file="go.mod"
+  # Workspace files share the same directives but are never module directories.
+  while read -r file; do
     if [[ ! -f "${file}" ]]; then
       log "  skipping missing ${file}"
       continue
@@ -155,7 +152,10 @@ apply_version_changes() {
       sed -i -e '/^$/{N;/\ntoolchain /d;}' -e '/^toolchain /d' "${file}"
     fi
     sed -i -E "s/^go [0-9]+\.[0-9]+(\.[0-9]+)?$/go ${TARGET_GO}/" "${file}"
-  done < <(go_mod_dirs)
+  done < <(
+    go_mod_dirs | sed 's|$|/go.mod|'
+    split_list "${GO_WORK_FILES:-}"
+  )
 
   # Same loop as above, but this time it updates too.
   local entry path key mode value

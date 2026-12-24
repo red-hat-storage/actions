@@ -105,6 +105,12 @@ inputs:
       go.mod outside vendor trees. Missing directories are skipped.
     required: false
     default: auto
+  go-work-files:
+    description: >-
+      Workspace files to update alongside go.mod, one per line or whitespace
+      separated (e.g. "go.work tools/go.work"). Missing files are skipped.
+    required: false
+    default: ""
   vendor:
     description: >-
       `auto` vendors a module only when it already has a vendor directory,
@@ -145,7 +151,7 @@ inputs:
     required: false
     default: ""
   remove-toolchain:
-    description: Drop the `toolchain` directive from go.mod files.
+    description: Drop the `toolchain` directive from go.mod and selected go.work files.
     required: false
     default: "true"
 
@@ -311,6 +317,7 @@ runs:
         PUSH_TOKEN: ${{ inputs.token }}
         GH_TOKEN: ${{ inputs.pr-token }}
         GO_MOD_PATHS: ${{ inputs.go-mod-paths }}
+        GO_WORK_FILES: ${{ inputs.go-work-files }}
         VENDOR: ${{ inputs.vendor }}
         DEPS_UPDATE_COMMAND: ${{ inputs.deps-update-command }}
         CONTAINERFILES: ${{ inputs.containerfiles }}

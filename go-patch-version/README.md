@@ -126,12 +126,13 @@ work fine.
 | Input                          | Default   | What it does                                                                                                                                                                                 |
 | ------------------------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `go-mod-paths`                 | `auto`    | Module directories to update and tidy, e.g. `. e2e tools actions/retest`. `auto` finds every `go.mod` outside vendor trees. Directories that don't exist are skipped quietly.                |
+| `go-work-files`                | _(empty)_ | Workspace files to update with the modules, e.g. `go.work tools/go.work`. Missing files are skipped.                                                                                         |
 | `vendor`                       | `auto`    | `auto` vendors a module only if it already has a `vendor/` directory, `true` always vendors, `false` never does. `auto` is the safe choice when some modules are vendored and others aren't. |
 | `deps-update-command`          | _(empty)_ | Run this from the repo root instead of the built-in tidy/vendor, e.g. `make deps-update`.                                                                                                    |
 | `containerfiles`               | `auto`    | Dockerfiles/Containerfiles whose base image tag should follow the Go version. `auto` finds `Dockerfile*` and `Containerfile*` outside vendor trees, `none` turns the rewrite off.            |
 | `containerfile-image-prefixes` | `golang:` | Image name prefixes to rewrite inside those files, e.g. `registry.access.redhat.com/ubi9/go-toolset:`. Always end with the colon.                                                            |
 | `version-files`                | _(empty)_ | Plain `KEY=value` files to keep in sync. One entry per line as `<path>:<KEY>`, or `<path>:<KEY>:minor` to write only `major.minor`. Example: `build.env:GOLANG_VERSION`.                     |
-| `remove-toolchain`             | `true`    | Drop the `toolchain` directive from `go.mod` files.                                                                                                                                          |
+| `remove-toolchain`             | `true`    | Drop the `toolchain` directive from `go.mod` and selected `go.work` files.                                                                                                                   |
 
 Note on Containerfiles: only the `major.minor` part of the tag is written
 (`golang:1.26`), because that's how the builder images are tagged. A pure patch
