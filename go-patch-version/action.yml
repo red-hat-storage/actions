@@ -118,13 +118,20 @@ inputs:
       ocs* repos.
     required: false
     default: ""
+  containerfile-go-arg:
+    description: >-
+      Optional build argument to update to the full Go version in selected
+      Containerfiles (e.g. GOLANG_VERSION for ARG GOLANG_VERSION=1.26.3).
+      Only existing numeric version assignments are updated.
+    required: false
+    default: ""
   containerfiles:
     description: >-
       Dockerfiles/Containerfiles whose base image tag should follow the Go
       version, one per line or whitespace separated. `auto` discovers
       `Dockerfile*` and `Containerfile*` outside vendor trees, `none` disables
       the rewrite. Only the major.minor part of the tag is written, so patch
-      bumps leave these files untouched.
+      bumps leave image tags untouched.
     required: false
     default: auto
   containerfile-image-prefixes:
@@ -313,6 +320,7 @@ runs:
         GO_MOD_PATHS: ${{ inputs.go-mod-paths }}
         VENDOR: ${{ inputs.vendor }}
         DEPS_UPDATE_COMMAND: ${{ inputs.deps-update-command }}
+        CONTAINERFILE_GO_ARG: ${{ inputs.containerfile-go-arg }}
         CONTAINERFILES: ${{ inputs.containerfiles }}
         CONTAINERFILE_IMAGE_PREFIXES: ${{ inputs.containerfile-image-prefixes }}
         VERSION_FILES: ${{ inputs.version-files }}

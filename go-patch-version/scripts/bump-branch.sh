@@ -172,12 +172,20 @@ apply_version_changes() {
     sed -i -E "s|^${key}=.*$|${key}=${value}|" "${path}"
   done < <(split_list "${VERSION_FILES}")
 
-  # Process the containerfiles, only minor is bumped here, patch is ignored
-  # As the builder images usually have go tags in format of X.Y.
-  local prefix escaped minor
+  # Build arguments use the full version, while image tags use major.minor.
+  local prefix escaped minor arg="${CONTAINERFILE_GO_ARG:-}"
+  if [[ -n "${arg}" && ! "${arg}" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then
+    err "invalid containerfile-go-arg: ${arg}"
+    return 1
+  fi
   minor="$(minor_of "${TARGET_GO}")"
   while read -r file; do
     [[ -f "${file}" ]] || continue
+    if [[ -n "${arg}" ]]; then
+      sed -i -E \
+        "s/^([[:space:]]*ARG[[:space:]]+${arg}=)[0-9]+\\.[0-9]+(\\.[0-9]+)?([[:space:]]*)$/\\1${TARGET_GO}\\3/" \
+        "${file}"
+    fi
     while read -r prefix; do
       escaped="${prefix//./\\.}"
       sed -i -E "s|(${escaped})[0-9]+\.[0-9]+(\.[0-9]+)?|\1${minor}|g" "${file}"
